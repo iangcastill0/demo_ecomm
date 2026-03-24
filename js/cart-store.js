@@ -44,6 +44,14 @@ const CartStore = {
     return this.get().reduce((s, i) => s + i.qty, 0);
   },
 
+  getItems() {
+    return this.get();
+  },
+
+  clear() {
+    this.save([]);
+  },
+
   updateBadge() {
     const badge = document.getElementById('cart-badge');
     if (!badge) return;

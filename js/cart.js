@@ -150,13 +150,9 @@ function renderCart() {
 
 // ── Checkout ────────────────────────────────────────────
 document.getElementById('btn-checkout-all')?.addEventListener('click', () => {
-  const btn = document.getElementById('btn-checkout-all');
-  gsap.to(btn, {
-    opacity: 0.55, duration: 0.15, ease: 'power2.in',
-    yoyo: true, repeat: 1,
-    onComplete: () => {
-      alert('Proceed to Checkout\n\nConnect to your payment system to complete this order.');
-    }
+  gsap.to(document.body, {
+    opacity: 0, duration: 0.3, ease: 'power2.in',
+    onComplete: () => { window.location.href = 'checkout.html'; }
   });
 });
 

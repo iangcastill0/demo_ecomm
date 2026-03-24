@@ -204,7 +204,13 @@ function initLenis() {
 // ── Section Positioning ─────────────────────────────────
 function positionSections() {
   const totalH = scrollCont.offsetHeight;
+  const vh     = window.innerHeight;
   document.querySelectorAll('.scroll-section').forEach(section => {
+    // CTA: anchor so its center matches viewport center at max scroll (no dead footer gap)
+    if (section.classList.contains('section-cta')) {
+      section.style.top = Math.max(0, totalH - vh / 2) + 'px';
+      return;
+    }
     const enter    = parseFloat(section.dataset.enter) / 100;
     const leave    = parseFloat(section.dataset.leave)  / 100;
     const midpoint = (enter + leave) / 2;
@@ -242,7 +248,9 @@ function initHeroTransition() {
 
       // Hero fades in first 7% of scroll
       const heroOpacity = Math.max(0, 1 - p * 14);
-      heroSection.style.opacity = heroOpacity;
+      heroSection.style.opacity = String(heroOpacity);
+      // Invisible hero still sits above scroll content (z-index); release clicks to CTAs etc.
+      heroSection.style.pointerEvents = heroOpacity < 0.02 ? 'none' : 'auto';
 
       // Canvas circle-wipe: 0.5% → 7% of progress → 0% to 75% circle
       const wipeP  = Math.min(1, Math.max(0, (p - 0.005) / 0.065));
@@ -471,7 +479,7 @@ function initCounters() {
 // ── Mobile Scroll Height ────────────────────────────────
 function applyMobileScrollHeight() {
   if (window.innerWidth < 768) {
-    scrollCont.style.height = '520vh';
+    scrollCont.style.height = '450vh';
   } else {
     scrollCont.style.height = '';
   }
